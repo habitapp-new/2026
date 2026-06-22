@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Habit Positif</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Latar belakang animasi -->
+  <div class="ambient">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+  </div>
+
+  <!-- Wadah toast -->
+  <div id="toastContainer"></div>
+
+  <!-- Canvas confetti -->
+  <canvas id="confetti"></canvas>
+
+  <!-- ========== LOGIN ========== -->
+  <div id="login">
+    <div class="login-box" id="loginBox">
+      <div class="login-logo" id="loginLogo">&#127807;</div>
+      <h2>Habit Positif</h2>
+      <p>Bangun kebiasaan baik setiap hari</p>
+      <div class="input-group">
+        <input id="pw" type="password" placeholder="Masukkan password" autocomplete="off">
+        <button class="toggle-pw" id="togglePwBtn" type="button">👁</button>
+      </div>
+      <button class="btn-login" id="loginBtn" type="button">Masuk</button>
+      <div class="login-error" id="loginError"></div>
+    </div>
+  </div>
+
+  <!-- ========== APP ========== -->
+  <div id="app">
+
+    <header>
+      <div class="h-icon">&#127807;</div>
+      <span>Habit Positif</span>
+    </header>
+
+    <!-- Kalender -->
+    <section id="sec-cal" class="section active">
+      <div class="cal-nav">
+        <button id="calPrev" type="button" aria-label="Bulan sebelumnya">&#9664;</button>
+        <div class="cal-label" id="calLabel"></div>
+        <button id="calNext" type="button" aria-label="Bulan berikutnya">&#9654;</button>
+      </div>
+      <div class="weekdays">
+        <div>Sen</div><div>Sel</div><div>Rab</div>
+        <div>Kam</div><div>Jum</div><div>Sab</div><div>Min</div>
+      </div>
+      <div class="calendar" id="calGrid"></div>
+    </section>
+
+    <!-- Checklist -->
+    <section id="sec-check" class="section">
+      <div class="check-header">
+        <h2>Checklist Hari Ini</h2>
+        <div class="streak-badge" id="streakBadge">&#128293; 0 hari</div>
+      </div>
+      <div id="habitList"></div>
+      <div class="battery-section">
+        <div class="battery-label">Progress Hari Ini</div>
+        <div class="battery">
+          <div class="battery-fill" id="batteryFill"></div>
+        </div>
+        <div class="battery-percent" id="batteryPercent">0%</div>
+        <div class="battery-sub" id="batterySub">0 dari 5 selesai</div>
+      </div>
+    </section>
+
+    <!-- Hari Ini -->
+    <section id="sec-rec" class="section">
+      <div class="recap-card">
+        <div class="recap-date" id="recapDate"></div>
+        <div class="recap-percent" id="recapPercent">0%</div>
+        <div class="recap-label">tercapai hari ini</div>
+        <div class="recap-list" id="recapList"></div>
+      </div>
+      <div class="motivasi-card" id="motivasiCard"></div>
+    </section>
+
+    <!-- Riwayat -->
+    <section id="sec-his" class="section">
+      <div id="historyBox"></div>
+    </section>
+
+    <!-- Data -->
+    <section id="sec-data" class="section">
+      <div class="stats-grid" id="statsGrid"></div>
+      <div class="chart-wrap">
+        <div class="chart-title">Grafik Progress Harian</div>
+        <canvas id="lineChart"></canvas>
+      </div>
+      <div class="data-detail-title">Detail Per Hari</div>
+      <div id="dataDetail"></div>
+    </section>
+
+    <!-- Navigasi bawah -->
+    <nav id="mainNav">
+      <button class="active" data-tab="cal" type="button">
+        <span class="nav-icon">&#128197;</span>Kalender
+      </button>
+      <button data-tab="check" type="button">
+        <span class="nav-icon">&#9989;</span>Checklist
+      </button>
+      <button data-tab="rec" type="button">
+        <span class="nav-icon">&#128202;</span>Hari Ini
+      </button>
+      <button data-tab="his" type="button">
+        <span class="nav-icon">&#128203;</span>Riwayat
+      </button>
+      <button data-tab="data" type="button">
+        <span class="nav-icon">&#128200;</span>Data
+      </button>
+    </nav>
+
+  </div>
+
+  <!-- Tombol musik -->
+  <button id="musicBtn" type="button" aria-label="Putar musik">&#127925;</button>
+  <audio id="bgMusic" loop></audio>
+
+  <script src="script.js"></script>
+</body>
+</html>
